@@ -134,11 +134,28 @@ def chart_card(slide, path, x, y, w, h, pad=0.12):
     return pic_fit(slide, path, x + pad, y + pad, w - 2 * pad, h - 2 * pad)
 
 
+# The visible mark fills only part of each logo canvas (RUPP 69%, Faculty 79%, DSE 100%).
+# Scale each image by its fill ratio so the three marks look the same height.
+LOGO_FILL = [0.688, 0.79, 1.0]
+
+
+def logo_widths(visual_h, gap):
+    widths = []
+    for p, fill in zip(LOGO_FILES, LOGO_FILL):
+        iw, ih = Image.open(p).size
+        widths.append((visual_h / fill) * iw / ih)
+    return sum(widths) + gap * (len(widths) - 1), widths
+
+
 def logo_row(slide, x, y, height, gap=0.08, with_captions=False):
+    """Draw the three logos with equal visible height. (x, y) is the top-left of the visual band."""
+    cy = y + height / 2
+    _, widths = logo_widths(height, gap)
     cx = x
-    for p in LOGO_FILES:
-        slide.shapes.add_picture(str(p), Inches(cx), Inches(y), height=Inches(height))
-        cx += height + gap
+    for p, fill, pw in zip(LOGO_FILES, LOGO_FILL, widths):
+        ph = height / fill
+        slide.shapes.add_picture(str(p), Inches(cx), Inches(cy - ph / 2), width=Inches(pw), height=Inches(ph))
+        cx += pw + gap
 
 
 def footer(slide, number):
@@ -233,7 +250,7 @@ txt(s, 0.75, 4.05, 4.0, 0.28, "GROUP 5", size=10, color=TEAL, bold=True)
 txt(s, 0.75, 4.38, 6.3, 0.4, "Khon Sotheara · Khann Udomvirak · Chea Sela · Cheang Youpheng", size=14.5, color=TEXT)
 txt(s, 0.75, 4.95, 4.0, 0.3, "25 December 2026", size=11.5, color=MUTED)
 logo_row(s, 0.75, 5.55, 0.78, gap=0.18)
-txt(s, 0.75, 6.48, 6.3, 0.3, "Royal University of Phnom Penh · Faculty of Engineering · Data Science and Engineering",
+txt(s, 0.75, 6.56, 6.3, 0.3, "Royal University of Phnom Penh · Faculty of Engineering · Data Science and Engineering",
     size=8.5, color=MUTED)
 
 card(s, 7.45, 1.05, 5.25, 5.55, fill=CARD, line=BORDER, radius=0.04)
@@ -618,10 +635,9 @@ txt(s, 0.92, 5.9, 6.9, 0.4,
     size=9.5, color=MUTED, italic=True)
 
 card(s, 8.4, 1.62, 4.31, 4.9, fill=CARD, line=BORDER)
-logo_x = [8.95, 10.12, 11.29]
-for lx, p in zip(logo_x, LOGO_FILES):
-    s.shapes.add_picture(str(p), Inches(lx), Inches(1.95), height=Inches(0.92))
-txt(s, 8.65, 3.12, 3.8, 0.5, "Questions?", size=30, color=TEXT, bold=True, align=PP_ALIGN.CENTER)
+_total, _ = logo_widths(0.86, 0.14)
+logo_row(s, 8.4 + (4.31 - _total) / 2, 1.86, 0.86, gap=0.14)
+txt(s, 8.65, 3.22, 3.8, 0.5, "Questions?", size=30, color=TEXT, bold=True, align=PP_ALIGN.CENTER)
 txt(s, 8.65, 3.78, 3.8, 0.3, "Group 5 · Stage 1 · 25 Dec 2026", size=11, color=ORANGE, align=PP_ALIGN.CENTER)
 paras(s, 8.9, 4.32, 3.32, 1.9, bullets([
     "Use predictions only in known zones",
