@@ -1,0 +1,5 @@
+validation,model,comparison,delta_MAE,delta_MAE_ci_low,delta_MAE_ci_high,delta_RMSE,delta_RMSE_ci_low,delta_RMSE_ci_high,pct_blocks_C_better
+block_cv,Ridge,C (plant + weather) minus A (plant only),0.738,-0.576,2.859,2.379,-0.711,6.946,58.209
+block_cv,Random Forest,C (plant + weather) minus A (plant only),-1.258,-2.265,-0.224,-1.206,-2.543,0.259,64.179
+zone_cv,Ridge,C (plant + weather) minus A (plant only),0.453,0.154,0.754,0.64,0.404,0.865,40.299
+zone_cv,Random Forest,C (plant + weather) minus A (plant only),0.572,-0.22,1.389,1.243,0.343,2.103,43.284

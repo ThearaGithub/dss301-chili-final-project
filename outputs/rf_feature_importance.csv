@@ -1,0 +1,10 @@
+feature,mean_importance,sd,label
+survival_rate_pct_7dat,0.0428,0.0338,Survival 7 DAT (%)
+canopy_mean_cm_30dat,0.0652,0.0179,Canopy 30 DAT (cm)
+height_mean_cm_30dat,0.0735,0.0208,Height 30 DAT (cm)
+flowers_mean_per_plant_45dat,0.0787,0.0134,Flowers 45 DAT (/plant)
+branches_mean_30dat,0.0997,0.0186,Branches 30 DAT (count)
+vigor_mean_30dat,0.1036,0.0103,Vigor 30 DAT (1-5)
+mean_rh_pct_0_45dat,0.1627,0.0156,Mean RH 0-45 DAT (%)
+total_rainfall_mm_0_45dat,0.1687,0.0365,Rainfall 0-45 DAT (mm)
+cum_gdd_0_45dat,0.2052,0.0601,GDD 0-45 DAT

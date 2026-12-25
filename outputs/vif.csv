@@ -1,0 +1,10 @@
+feature,r2_on_others,vif
+mean_rh_pct_0_45dat,0.966,29.464
+total_rainfall_mm_0_45dat,0.957,23.213
+branches_mean_30dat,0.916,11.97
+canopy_mean_cm_30dat,0.873,7.876
+cum_gdd_0_45dat,0.849,6.63
+height_mean_cm_30dat,0.68,3.12
+flowers_mean_per_plant_45dat,0.449,1.815
+vigor_mean_30dat,0.292,1.411
+survival_rate_pct_7dat,0.195,1.243

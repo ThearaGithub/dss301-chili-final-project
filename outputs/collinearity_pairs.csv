@@ -1,0 +1,7 @@
+feature_1,feature_2,pearson_r
+total_rainfall_mm_0_45dat,mean_rh_pct_0_45dat,0.968
+cum_gdd_0_45dat,mean_rh_pct_0_45dat,-0.903
+canopy_mean_cm_30dat,branches_mean_30dat,0.884
+cum_gdd_0_45dat,total_rainfall_mm_0_45dat,-0.862
+height_mean_cm_30dat,canopy_mean_cm_30dat,0.765
+height_mean_cm_30dat,branches_mean_30dat,0.717

@@ -1,0 +1,7 @@
+check,value
+raw block rows with an ID,113
+rows without block ID,10
+candidate targets (20/20 plants),67
+missing values in final table,0
+duplicate block IDs,0
+weather days per block (0-45 DAT),46
