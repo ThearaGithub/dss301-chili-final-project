@@ -85,8 +85,7 @@ Final Project/
 ├── scripts/
 │   ├── run_all.sh                      # run the whole pipeline
 │   ├── make_slides.py                  # build the slide deck
-│   ├── requirements.txt                # Python packages needed
-│   └── presenter/                      # per-member speaker scripts
+│   └── requirements.txt                # Python packages needed
 └── drive-download-20261225T032534Z-1-001/  # lecturer's course package (unchanged)
 ```
 
@@ -172,4 +171,4 @@ Check done: notebook executed top to bottom with **0 errors** (28 cells, 15 code
 | Chea Sela | Slides 7–9: Step 5 design and results, actual vs predicted |
 | Cheang Youpheng | Slides 10–14: weather value, zone errors, importance, limits, thanks |
 
-The full spoken script and timing are in `PRESENTATION_SCRIPT.md` and `scripts/presenter/`.
+The full spoken script and timing for all four members are in one file: `PRESENTATION_SCRIPT.md`.

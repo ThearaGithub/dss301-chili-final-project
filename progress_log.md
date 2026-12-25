@@ -64,7 +64,7 @@
 ### Deliverables and checks
 - Cleaned CSV, data dictionary, notebook (+ HTML), model evaluation and predictions, updated progress log — all complete.
 - Slides: `DSS301_Stage1_Slides.pptx` (14 slides, logos on every slide, speaker notes) and PDF copy.
-- Speaker script for all 4 members: `PRESENTATION_SCRIPT.md` and `scripts/presenter/*.md`.
+- Speaker script for all 4 members: `PRESENTATION_SCRIPT.md` (one file, one section per member).
 - `README.md`, `scripts/run_all.sh`, `scripts/requirements.txt`.
 - Scripts re-run check: `build_stage1_dataset.py`, `stage1_eda_models.py`, notebook — all run clean.
 - GitHub repository: `ThearaGithub/dss301-chili-final-project` (all files in `Final Project/`, 1:1).
